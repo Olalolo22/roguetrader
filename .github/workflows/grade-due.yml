@@ -1,0 +1,17 @@
+name: Grade due calls
+
+on:
+  schedule:
+    - cron: "*/15 * * * *" # best effort: GitHub can delay scheduled runs
+  workflow_dispatch:
+
+jobs:
+  grade:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Grade every call whose window has closed
+        env:
+          APP_URL: ${{ secrets.APP_URL }}
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+        run: |
+          curl --fail-with-body -sS -H "Authorization: Bearer $CRON_SECRET" "$APP_URL/api/arc/grade-due"

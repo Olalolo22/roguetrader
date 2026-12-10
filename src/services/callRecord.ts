@@ -18,8 +18,8 @@ export type Outcome = 'survived' | 'blew_up' | 'ungraded';
 export const DANGER_MARGIN_SHARE = 0.8;
 /** Default time window a verdict is judged over. */
 export const DEFAULT_WINDOW_MS = 6 * 60 * 60 * 1000;
-/** Expected gap between price samples from the grader job. */
-export const SAMPLE_INTERVAL_MS = 15 * 60 * 1000;
+/** Expected gap between price samples: one 5-minute candle each (see priceFeed.ts). */
+export const SAMPLE_INTERVAL_MS = 5 * 60 * 1000;
 /** Below this share of expected samples, the call is "ungraded", never guessed. */
 export const MIN_SAMPLE_COVERAGE = 0.5;
 

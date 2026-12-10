@@ -39,7 +39,7 @@ function verdict(overrides: Partial<Parameters<typeof buildVerdict>[0]> = {}): V
   });
 }
 
-/** One sample every 15 minutes across the window, at a flat price, with overrides. */
+/** One sample every 5 minutes across the window, at a flat price, with overrides. */
 function samples(v: Verdict, price = 1.0, overrides: Record<number, number> = {}): PriceSample[] {
   const start = Date.parse(v.createdAt);
   const end = Date.parse(v.windowEndsAt);
@@ -116,11 +116,11 @@ test('samples outside the window are ignored', () => {
 
 test('too few samples gives "ungraded", never a guess', () => {
   const v = verdict();
-  const few = samples(v, 0.5).slice(0, 5); // 5 of 24 expected, and below the line
+  const few = samples(v, 0.5).slice(0, 5); // 5 of 72 expected, and below the line
   const g = gradeCall(v, few, Date.parse(v.windowEndsAt), 'test');
   assert.equal(g.outcome, 'ungraded');
   assert.equal(g.brierWithMemory, null);
-  assert.equal(g.expectedSamples, 24);
+  assert.equal(g.expectedSamples, 72);
 });
 
 test('short positions blow up on the way up', () => {

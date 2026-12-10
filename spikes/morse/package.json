@@ -7,7 +7,8 @@
     "node": ">=22.18.0"
   },
   "scripts": {
-    "spike": "node --env-file-if-exists=.env spike.ts"
+    "spike": "node --env-file-if-exists=.env spike.ts",
+    "setup": "node --env-file-if-exists=.env setup.ts"
   },
   "dependencies": {
     "@arcadiasystems/morse-sdk": "0.12.0",
